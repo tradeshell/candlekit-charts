@@ -39,6 +39,7 @@ import {
   type SubLayouts,
 } from "../detachLayout";
 import { useKeptPanels } from "./keptPanels";
+import { resizeInPlace } from "./resizeInPlace";
 import { useWorkspace } from "../hooks/useWorkspace";
 
 /** Blank same-origin document FlexLayout opens for each detached panel. */
@@ -159,7 +160,10 @@ function FlexLayoutAdapterInner({
       : splitSubLayouts(withGlobals);
     pendingDetached.current = detached;
     try {
-      setModel(createModelFromJson(stripped));
+      const next = createModelFromJson(stripped);
+      // Only the sizes differ: the live layout takes them, so a caller can animate a resize.
+      if (modelRef.current && resizeInPlace(modelRef.current, next)) return;
+      setModel(next);
     } catch (e) {
       console.warn("FlexLayoutAdapter: failed to hydrate layout", e);
       // Fallback to empty model so the UI doesn't crash.

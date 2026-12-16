@@ -8,6 +8,7 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Loading a layout that differs from the current one only in pane sizes resizes the panes in place.
 - Loading a layout (`importLayout`) no longer remounts the panels that stay: they keep their data, zoom and state while others are added, removed, moved or resized.
 
 ## [Unreleased]
