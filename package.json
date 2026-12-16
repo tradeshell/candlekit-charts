@@ -70,6 +70,7 @@
   },
   "scripts": {
     "build": "tsup",
+    "prepare": "tsup",
     "build:site": "node scripts/build-site.mjs",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
