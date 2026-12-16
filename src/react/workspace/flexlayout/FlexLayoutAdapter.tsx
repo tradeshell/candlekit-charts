@@ -38,6 +38,7 @@ import {
   TAB_MULTI_WINDOW_ATTRS,
   type SubLayouts,
 } from "../detachLayout";
+import { useKeptPanels } from "./keptPanels";
 import { useWorkspace } from "../hooks/useWorkspace";
 
 /** Blank same-origin document FlexLayout opens for each detached panel. */
@@ -140,7 +141,8 @@ function FlexLayoutAdapterInner({
 
   useEffect(() => { modelRef.current = model; }, [model]);
 
-  const factory = useMemo(() => makePanelFactory(workspace), [workspace]);
+  const renderPanel = useMemo(() => makePanelFactory(workspace), [workspace]);
+  const { slot, panels } = useKeptPanels(model, renderPanel);
 
   // Detached windows parked out of the live model until a gesture reopens them
   // (see splitSubLayouts — rehydrating them calls window.open synchronously).
@@ -301,7 +303,7 @@ function FlexLayoutAdapterInner({
         <Layout
           ref={layoutRef}
           model={model}
-          factory={factory}
+          factory={slot}
           onModelChange={onModelChange}
           realtimeResize
           // ── Detach into a separate OS window (multi-monitor) ───────────────
@@ -310,6 +312,7 @@ function FlexLayoutAdapterInner({
           supportsPopout={canDetach}
           popoutURL={detachUrl}
         />
+        {panels}
       </div>
     </div>
   );
