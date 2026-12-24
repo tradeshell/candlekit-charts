@@ -15,22 +15,20 @@ export function isPositionTool(tool: DrawingToolId): tool is PositionTool {
 }
 
 /**
- * Build a position from the two clicks used by the existing toolbar. The
- * second click supplies the initial target and right boundary; the stop is
- * mirrored around the entry so a newly created position has both risk and
- * reward levels immediately.
+ * Build a position from the two clicks used by the existing toolbar. The second
+ * click supplies the distance and the right boundary. Target and stop are placed
+ * that far on either side of the entry, on the sides the tool implies, whether
+ * the second click landed above or below it.
  */
 export function createPositionPoints(tool: PositionTool, first: DrawingPoint, second: DrawingPoint): DrawingPoint[] {
   const distance = Math.abs(second.price - first.price) || Math.max(Math.abs(first.price) * 0.01, 0.01);
-  const stopPrice = tool === "LongPosition"
-    ? first.price - distance
-    : first.price + distance;
+  const up = tool === "LongPosition" ? distance : -distance;
 
   return [
     { ...first },
     { ...second, price: first.price },
-    { ...first, price: second.price },
-    { ...first, price: stopPrice },
+    { ...first, price: first.price + up },
+    { ...first, price: first.price - up },
   ];
 }
 

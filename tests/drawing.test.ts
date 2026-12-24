@@ -192,3 +192,14 @@ describe("drawing toolbar icon registry", () => {
     }
   });
 });
+
+describe("position tools", () => {
+  it("keeps the target and stop on their own sides whichever way the second click goes", () => {
+    for (const price of [90, 110]) {
+      const first = { time: 1, price: 100 };
+      const second = { time: 2, price };
+      expect(createPositionPoints("LongPosition", first, second).map((p) => p.price)).toEqual([100, 100, 110, 90]);
+      expect(createPositionPoints("ShortPosition", first, second).map((p) => p.price)).toEqual([100, 100, 90, 110]);
+    }
+  });
+});
