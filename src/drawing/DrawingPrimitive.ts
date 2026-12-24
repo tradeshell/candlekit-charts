@@ -19,7 +19,6 @@ import type {
 } from "lightweight-charts";
 import type { CanvasRenderingTarget2D } from "fancy-canvas";
 import {
-  DRAWING_LEVEL_COLORS,
   FIB_LEVELS,
   FIB_EXT_LEVELS,
   type Drawing,
@@ -561,11 +560,11 @@ function drawAnnotation(
 }
 
 function styledLevels(style: DrawingStyle, ratios: readonly number[]): DrawingLevelStyle[] {
-  return ratios.map((ratio, index) => {
+  return ratios.map((ratio) => {
     const configured = style.levels?.find((level) => Math.abs(level.ratio - ratio) < 1e-9);
     return {
       ratio,
-      color: configured?.color ?? DRAWING_LEVEL_COLORS[index % DRAWING_LEVEL_COLORS.length] ?? style.color,
+      color: configured?.color ?? style.color,
       width: configured?.width ?? style.width,
       dashed: configured?.dashed ?? style.dashed,
     };
